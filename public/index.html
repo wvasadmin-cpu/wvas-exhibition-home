@@ -146,6 +146,7 @@ const LINKS = {
   catalogue:   'https://wvas-ex-catalogue.netlify.app/catalogue/',
   artists:     'https://wvas-ex-catalogue.netlify.app/profiles/',
   wvas:        'https://www.wellandvalleyartsociety.co.uk/',
+  join:        'https://www.wellandvalleyartsociety.co.uk/join/',
   venue:       'https://www.stamfordartscentre.com/',
   map:         'https://www.google.com/maps/search/?api=1&query=Stamford+Arts+Centre%2C+27+St+Mary%27s+Street%2C+Stamford+PE9+2DL',
 };
@@ -326,8 +327,8 @@ function render(c) {
       el('strong', { text: 'Next application closing date: ' }), document.createTextNode('Friday 15 January 2027'), el('br'),
       el('strong', { text: 'Viewing and Voting Day: ' }), document.createTextNode('Monday 1 February 2027, 2pm, Stamford Arts Centre Ballroom, PE9 2DL (to be confirmed)'),
     ]) : null,
-    el('p', {}, [document.createTextNode('Application forms for Associate and Exhibitor membership are on the '),
-      el('a', { href: LINKS.wvas, target: '_blank', rel: 'noopener', text: 'society website' }), document.createTextNode('.')]),
+    el('p', {}, [document.createTextNode('Application forms for Associate and Exhibitor membership can be found '),
+      el('a', { href: LINKS.join, text: 'here' }), document.createTextNode('.')]),
   ];
   const aboutPanel = (withExhibitLine) => el('section', { class: 'panel' }, [
     el('h2', { text: 'Our exhibitions' }),
