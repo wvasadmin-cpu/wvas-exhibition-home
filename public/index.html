@@ -316,11 +316,24 @@ function render(c) {
     ? title + (c.entryOpens ? ' — entries open ' + c.entryOpens : '') + (c.exhibitionDates ? ', exhibition ' + c.exhibitionDates : '') + '.'
     : (c.nextExhibition || 'Details of our next exhibition will be announced here.');
   const nextPanel = () => el('section', { class: 'panel' }, [el('h2', { text: 'Next exhibition' }), el('p', { text: nextText })]);
+  // "Want to exhibit with us?" — HARD-CODED application round; the dated lines hide themselves
+  // after the viewing day (APPLY_UNTIL), leaving the general wording. Update for each round.
+  const APPLY_UNTIL = '2027-02-01';
+  const exhibitLines = () => [
+    el('p', {}, [el('strong', { text: 'Want to exhibit with us?' }), el('br'),
+      document.createTextNode('Exhibitor applications are reviewed twice a year, in February and September.')]),
+    todayIso() <= APPLY_UNTIL ? el('p', {}, [
+      el('strong', { text: 'Next application closing date: ' }), document.createTextNode('Friday 15 January 2027'), el('br'),
+      el('strong', { text: 'Viewing and Voting Day: ' }), document.createTextNode('Monday 1 February 2027, 2pm, Stamford Arts Centre Ballroom, PE9 2DL (to be confirmed)'),
+    ]) : null,
+    el('p', {}, [document.createTextNode('Application forms for Associate and Exhibitor membership are on the '),
+      el('a', { href: LINKS.wvas, target: '_blank', rel: 'noopener', text: 'society website' }), document.createTextNode('.')]),
+  ];
   const aboutPanel = (withExhibitLine) => el('section', { class: 'panel' }, [
     el('h2', { text: 'Our exhibitions' }),
     el('p', { text: 'Twice a year, in spring and autumn, members of the Welland Valley Art Society show and sell their work at Stamford Arts Centre — paintings, drawings, prints, sculpture and more, all by local artists.' }),
     el('p', { text: 'Watch this space for more details and confirmed dates for entries and viewing.' }),
-    withExhibitLine ? el('p', { text: 'Want to exhibit with us? Details are on the society website, linked below.' }) : null,
+    ...(withExhibitLine ? exhibitLines() : []),
   ]);
 
   // ---- exhibitor page extras ----
