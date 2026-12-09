@@ -438,8 +438,8 @@ function render(c) {
   } else if (audience === 'visitors' && (phase === 'upcoming' || phase === 'artists' || phase === 'closed')) {
     add(hero(c.exhibitionDates || null, title, venueTimes));
     add([el('div', { class: 'cards' }, [
+      // No artist profiles or catalogue for visitors until the exhibition opens.
       card('Find us', 'Directions, parking, Blue Badge spaces', '#find-us', { lead: true }),
-      card('Meet the artists', 'Profiles and biographies', LINKS.artists),
     ]), datesPanel('Visit the exhibition', [['Exhibition', c.exhibitionDates], ['Private view', c.privateView], ['Opening times', c.openingTimes]]),
     findUsPanel()]);
   } else if (phase === 'visitors') {
