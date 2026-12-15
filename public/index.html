@@ -19,11 +19,10 @@
     body { background: var(--cream); font-family: 'Source Sans 3', sans-serif; color: var(--text); font-size: 16px; line-height: 1.6; }
     a { color: var(--green-dark); }
 
-    #site-header { background: var(--green-dark); border-bottom: 4px solid var(--accent); padding: 18px 24px; }
+    #site-header { background: var(--green-dark); border-bottom: 4px solid var(--accent); padding: 10px 24px; }
     #site-header .inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
-    #site-header img { width: 56px; height: 56px; object-fit: contain; background: #fff; padding: 4px; flex-shrink: 0; }
-    #site-header .eyebrow { font-size: 10px; letter-spacing: 0.16em; text-transform: uppercase; color: var(--accent); }
-    #site-header .name { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--cream); }
+    #site-header img { width: auto; height: 72px; flex-shrink: 0; }
+    #site-header .name { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--cream); border-left: 1px solid #c9d2d9; padding-left: 16px; }
 
     main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
     .pill { display: inline-block; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--accent-tint); color: var(--accent-ink); }
@@ -102,23 +101,30 @@
     }
     #site-header { background: #ffffff; border-bottom: 12px solid #e6ebef; }
     #site-header .name { color: #24323d; }
-    #site-header .eyebrow { color: #1f8585; }
     footer { border-top: 12px solid #e6ebef; }
     a.card:hover, a.card:focus-visible { border-color: #1f8585; }
     .gate button { background: #1f8585; }
-  #site-header .home-link { margin-left: auto; font-size: 14px; color: #1f8585; white-space: nowrap; } @media (max-width: 560px) { #site-header .inner { flex-wrap: wrap; } #site-header .home-link { order: -1; width: 100%; text-align: right; } }
+  #site-header .home-link { margin-left: auto; font-size: 14px; color: #1f8585; white-space: nowrap; } 
+  @media (max-width: 560px) {
+    /* Smaller logo on phones, so the header is no deeper with the link on its own line */
+    #site-header { padding: 18px 24px; }
+    #site-header .inner { flex-wrap: wrap; }
+    #site-header img { height: 56px; }
+    #site-header .title { flex: 1; min-width: 0; }
+    #site-header .name { font-size: 17px; line-height: 1.25; }
+    #site-header .home-link { order: -1; width: 100%; text-align: right; }
+  }
   </style>
 </head>
 <body>
 
 <header id="site-header">
   <div class="inner">
-    <img src="/wvas-logo.jpg" alt="WVAS logo" />
-    <div>
-      <div class="eyebrow">Welland Valley Art Society</div>
+    <img src="/wvas-logo-full.png" width="512" height="195" alt="Welland Valley Art Society" />
+    <div class="title">
       <div class="name" id="header-name">Exhibitions</div>
-      </div>
-      <a class="home-link" href="https://www.wellandvalleyartsociety.co.uk/">← Back to WVAS homepage</a>
+    </div>
+    <a class="home-link" href="https://www.wellandvalleyartsociety.co.uk/">← Back to WVAS homepage</a>
   </div>
 </header>
 
