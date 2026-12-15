@@ -22,7 +22,6 @@
     #site-header { background: var(--green-dark); border-bottom: 4px solid var(--accent); padding: 10px 24px; }
     #site-header .inner { max-width: 760px; margin: 0 auto; display: flex; align-items: center; gap: 16px; }
     #site-header img { width: auto; height: 72px; flex-shrink: 0; }
-    #site-header .name { font-family: 'Playfair Display', serif; font-size: 19px; color: var(--cream); border-left: 1px solid #c9d2d9; padding-left: 16px; }
 
     main { max-width: 760px; margin: 0 auto; padding: 28px 20px 48px; }
     .pill { display: inline-block; font-size: 14px; font-weight: 600; padding: 4px 12px; border-radius: 20px; background: var(--accent-tint); color: var(--accent-ink); }
@@ -100,19 +99,16 @@
       --accent: #1f8585; --accent-ink: #155f5f; --accent-tint: #e2f1f1;
     }
     #site-header { background: #ffffff; border-bottom: 12px solid #e6ebef; }
-    #site-header .name { color: #24323d; }
     footer { border-top: 12px solid #e6ebef; }
     a.card:hover, a.card:focus-visible { border-color: #1f8585; }
     .gate button { background: #1f8585; }
   #site-header .home-link { margin-left: auto; font-size: 14px; color: #1f8585; white-space: nowrap; } 
   @media (max-width: 560px) {
-    /* Smaller logo on phones, so the header is no deeper with the link on its own line */
-    #site-header { padding: 18px 24px; }
-    #site-header .inner { flex-wrap: wrap; }
+    /* Smaller logo on phones, so the link fits beside it */
+    #site-header { padding: 18px 20px; }
+    #site-header .inner { flex-wrap: wrap; gap: 12px; }
     #site-header img { height: 56px; }
-    #site-header .title { flex: 1; min-width: 0; }
-    #site-header .name { font-size: 17px; line-height: 1.25; }
-    #site-header .home-link { order: -1; width: 100%; text-align: right; }
+    #site-header .home-link { font-size: 13px; }
   }
   </style>
 </head>
@@ -121,9 +117,6 @@
 <header id="site-header">
   <div class="inner">
     <img src="/wvas-logo-full.png" width="512" height="195" alt="Welland Valley Art Society" />
-    <div class="title">
-      <div class="name" id="header-name">Exhibitions</div>
-    </div>
     <a class="home-link" href="https://www.wellandvalleyartsociety.co.uk/">← Back to WVAS homepage</a>
   </div>
 </header>
@@ -301,14 +294,8 @@ function render(c) {
   const phase = phaseFor(c);
   const audience = audienceFor(phase);
   if (audience === 'exhibitors' && !unlocked) {
-    document.getElementById('header-name').textContent = 'Exhibitor Information';
     return gate(c);
   }
-  // Header speaks to whoever the page is for
-  document.getElementById('header-name').textContent =
-    audience === 'exhibitors' ? 'Exhibitor Information'
-    : audience === 'visitors' ? 'Exhibition Information'
-    : 'Exhibitions';
   const venue = 'Stamford Arts Centre' + (c.exhibitionDates ? ' · ' + c.exhibitionDates : '');
   const venueTimes = 'Stamford Arts Centre' + (c.openingTimes ? ' · ' + c.openingTimes : '');
   const page = document.getElementById('page');
