@@ -25,15 +25,15 @@ The official WVAS site links here twice:
 - **Information** — the plain address, open to everyone. From entries opening
   until the exhibition closes it shows the visitor view (dates, find us,
   catalogue); the rest of the year, the general "our exhibitions" page.
-- **Exhibitors** — `?for=exhibitors`, members only. It asks for the
-  Exhibitors' password (the same one as on the society website), checked by
-  `netlify/functions/exhibitors.mjs` against the `EXHIBITORS_PASSWORD`
-  variable on this Netlify site. Nothing is remembered: it asks every
-  time the page is opened, so it always looks protected. When the society changes the
-  Exhibitors' password, update `EXHIBITORS_PASSWORD` here (and
-  `CONTACTS_PASSWORD` on the rota), then redeploy. This repo is public, so the
-  password must never be written into it. It's a polite gate, not real
-  security: nothing on the exhibitor page is secret.
+- **Exhibitors** — `?for=exhibitors`, linked from the password-protected
+  "Exhibitors Only" page on the society website. Our own password is switched
+  off so members aren't asked twice; anyone who has the direct address can open
+  the page, and nothing on it is secret. To bring our password back, set
+  `GATE_ON` to `true` in `public/index.html`. It is then checked by
+  `netlify/functions/exhibitors.mjs` against the `EXHIBITORS_PASSWORD` variable
+  on this Netlify site, so make sure that is up to date first. This repo is
+  public, so the password must never be written into it. (The rota's Contacts
+  page has its own password, `CONTACTS_PASSWORD`, which is still on.)
 
 `?for=visitors` temporarily shows the main page (the official site links to it by
 mistake). The original always-visitor view is at `?for=visitors-original`.

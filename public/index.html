@@ -246,7 +246,7 @@ function phaseFor(c) {
 }
 
 /* ---------- render ---------- */
-// Who the page is for: ?for=exhibitors (the members' page, password-gated) or ?for=visitors (general info)
+// Who the page is for: ?for=exhibitors (the members' page; password gate currently off, see GATE_ON) or ?for=visitors (general info)
 // keep their audience all year and follow the dates within it. With neither, the page stays public:
 // visitor info from entries opening to the exhibition closing, general info the rest of the year.
 // TEMPORARY (Dec 2026): the official WVAS site links to ?for=visitors where the plain address was
@@ -269,7 +269,10 @@ function audienceFor(phase) {
 // A polite gate, not real security: nothing on the exhibitor page is secret. The password is
 // checked by netlify/functions/exhibitors.mjs and not remembered: it's asked for on every visit.
 const GATE_URL = '/api/exhibitors';
-let unlocked = false;
+// SWITCHED OFF Dec 2026: the society website's "Exhibitors Only" page, which links here, now has
+// its own password, so members were asked twice. Set GATE_ON to true to bring ours back.
+const GATE_ON = false;
+let unlocked = !GATE_ON;
 function gate(c) {
   const input = el('input', { type: 'password', id: 'gate-pw', autocomplete: 'current-password', 'aria-label': "Exhibitors' password", placeholder: "Exhibitors' password", required: '' });
   const wrong = el('p', { class: 'wrong', role: 'alert' });
