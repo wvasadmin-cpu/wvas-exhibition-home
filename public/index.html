@@ -76,7 +76,7 @@
     .glance li { margin-bottom: 4px; }
     .contact { border-left: 4px solid var(--accent); }
 
-    /* Portrait video beside the text panels (general page); stacks below them on phones */
+    /* Portrait video beside the text panels (general page); left out on small screens */
     .with-video { display: grid; grid-template-columns: minmax(0, 1fr) 270px; gap: 22px; margin-bottom: 22px; }
     /* the last text panel stretches so its bottom edge lines up with the video's */
     .with-video > div:first-child { display: flex; flex-direction: column; }
@@ -90,7 +90,7 @@
     @media (max-width: 560px) { .cards { grid-template-columns: 1fr; } }
     @media (max-width: 640px) {
       .with-video { grid-template-columns: 1fr; }
-      .clip-wrap { width: 100%; max-width: 280px; margin: 0 auto; }
+      .clip-wrap { display: none; }
     }
     /* Temporary: colours to match the official WVAS website (white, grey band, teal) */
     body, body.spring {
@@ -199,6 +199,8 @@ function openingClip() {
 }
 // Text panels on the left, the video on the right
 function withVideo(panels) {
+  // No video on small screens: not even created, so phones don't download it
+  if (window.matchMedia && matchMedia('(max-width: 640px)').matches) return el('div', {}, panels);
   return el('div', { class: 'with-video' }, [el('div', {}, panels), openingClip()]);
 }
 
