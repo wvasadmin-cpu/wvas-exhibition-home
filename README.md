@@ -55,7 +55,8 @@ script in `public/index.html`. The Find us text is in `findUsPanel()`.
 
 ## Exhibition Admin (`/admin/`)
 
-The footer's "Exhibition Admin" link opens `/admin/`. Those pages actually
+The "Exhibition Admin" link in the footer of the exhibitors' page (only there,
+not on the public pages) opens `/admin/`. Those pages actually
 live on the entry form site (which holds the Google Sheets key); `netlify.toml`
 proxies `/admin/*` and `/admin-api/*` through to `wvas-ex-entry.netlify.app`,
 so this site needs no secrets of its own. Passwords are set on the entry form

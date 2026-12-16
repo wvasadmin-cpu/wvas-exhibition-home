@@ -128,7 +128,7 @@
 <footer>
   <div class="inner">
     <span>Exhibition contact: <a href="mailto:wvas_exhibition@yahoo.com">wvas_exhibition@yahoo.com</a></span>
-    <a href="/admin/">Exhibition Admin</a>
+    <a href="/admin/" id="admin-link" hidden>Exhibition Admin</a>
   </div>
 </footer>
 
@@ -260,6 +260,8 @@ if (FOR === 'visitors') {
   const rest = PARAMS.toString();
   history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
 } else if (FOR === 'visitors-original') FOR = 'visitors';
+// The admin link is for the team, so it shows only on the exhibitors' page
+document.getElementById('admin-link').hidden = FOR !== 'exhibitors';
 function audienceFor(phase) {
   if (FOR === 'exhibitors' || FOR === 'visitors') return FOR;
   return phase === 'artists' || phase === 'closed' || phase === 'visitors' ? 'visitors' : 'general';
