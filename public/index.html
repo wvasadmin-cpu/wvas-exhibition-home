@@ -249,7 +249,17 @@ function phaseFor(c) {
 // Who the page is for: ?for=exhibitors (the members' page, password-gated) or ?for=visitors (general info)
 // keep their audience all year and follow the dates within it. With neither, the page stays public:
 // visitor info from entries opening to the exhibition closing, general info the rest of the year.
-const FOR = new URLSearchParams(location.search).get('for');
+// TEMPORARY (Dec 2026): the official WVAS site links to ?for=visitors where the plain address was
+// meant, so that address now shows the main page. The original visitors' page is kept on ice at
+// ?for=visitors-original. To bring it back: delete the "if" block and the 'visitors-original' test.
+const PARAMS = new URLSearchParams(location.search);
+let FOR = PARAMS.get('for');
+if (FOR === 'visitors') {
+  FOR = null;
+  PARAMS.delete('for');
+  const rest = PARAMS.toString();
+  history.replaceState(null, '', location.pathname + (rest ? '?' + rest : '') + location.hash);
+} else if (FOR === 'visitors-original') FOR = 'visitors';
 function audienceFor(phase) {
   if (FOR === 'exhibitors' || FOR === 'visitors') return FOR;
   return phase === 'artists' || phase === 'closed' || phase === 'visitors' ? 'visitors' : 'general';

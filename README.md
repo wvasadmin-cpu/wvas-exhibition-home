@@ -35,7 +35,8 @@ The official WVAS site links here twice:
   password must never be written into it. It's a polite gate, not real
   security: nothing on the exhibitor page is secret.
 
-`?for=visitors` forces the visitor view all year.
+`?for=visitors` temporarily shows the main page (the official site links to it by
+mistake). The original always-visitor view is at `?for=visitors-original`.
 
 Title, dates, opening times and "Next exhibition" all come from that page;
 nothing here needs editing between exhibitions. The accent colour follows the
